@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The reciprocal denominators are valid in characteristic two, where the two signs coincide.",
+      "clause": "field-and-parameters",
+      "conclusion": "The coefficient identity is asserted for each field and every admissible pair of parameters.",
+      "definitions": "The field operations interpret the signed parameters, quotients, and coefficients of the series.",
+      "dependencies": "Each coefficient uses integral Laurent polynomials. The symbolic identity in the rational function field specializes to every nonzero pair.",
+      "hypotheses": "Both nonzero conditions are required by the explicit denominators in Barry’s display.",
+      "nonvacuity": "The choice with both parameters equal to one is admissible in every field.",
+      "quantifiers": "The proposition quantifies over the field and two independently chosen elements of that field.",
+      "scope_and_credit": "Barry uses two symbolic parameters in Section Four. The nonzero field formulation makes the denominators explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degrees zero and one occur before the sparse support begins at degree three. The quadratic coefficient is zero.",
+      "clause": "generalized-rueppel-series",
+      "conclusion": "The constant is one, the linear coefficient is c, and the sparse coefficients at degrees three, seven, fifteen and onward are b.",
+      "definitions": "Lean shifts the sparse power index by two and gives zero at the other degrees past the linear term.",
+      "dependencies": "PowerSeries.mk forms the series from the coefficient function. Natural powers of two give the support.",
+      "hypotheses": "One and the two field parameters serve as the displayed coefficients of the formal series.",
+      "nonvacuity": "The sparse support has infinitely many distinct positions with the given nonzero coefficient.",
+      "quantifiers": "The coefficient rule applies to every natural degree. The power index in the manuscript starts at two.",
+      "scope_and_credit": "Barry defines the ordinary generating function in Section One and the two-parameter series in Section Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The block at zero has positive sign. At block two the odd part is three and the sign is negative.",
+      "clause": "paper-folding-sequence",
+      "conclusion": "The predicate returns the field value of twice the binary folding bit minus one.",
+      "definitions": "The displayed factorization by a power of two and a number congruent to one modulo four gives the positive-sign predicate.",
+      "dependencies": "The natural-number factorization is decided classically. The field represents the resulting sign.",
+      "hypotheses": "The successor is positive, so removing powers of two leaves a uniquely determined odd integer.",
+      "nonvacuity": "The successors one and three exhibit both branches of the predicate on natural numbers.",
+      "quantifiers": "The folding rule uses every zero-based block index and takes the odd part of its positive successor.",
+      "scope_and_credit": "Barry identifies A014577 on the first line of page eleven. The arithmetic predicate specifies its regular paper-folding convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Depth zero gives one. Depth one inverts one minus the first parameter times the variable.",
+      "clause": "stieltjes-fraction",
+      "conclusion": "The right fold gives the Stieltjes convergent with unit terminal tail and coefficientwise stabilization.",
+      "definitions": "Each level inverts one minus the parameter times the formal variable times the next tail. The right fold gives the stated nesting.",
+      "dependencies": "List.range, the right fold, constant series, the formal variable, and PowerSeries.invOfUnit implement the nesting.",
+      "hypotheses": "Every denominator has constant coefficient one because the product subtracted from one contains the formal variable.",
+      "nonvacuity": "The formal inverses are defined in every field since the denominators have unit constant coefficient.",
+      "quantifiers": "At each natural depth the truncation uses positions zero through the preceding index.",
+      "scope_and_credit": "Barry gives the nesting in Section Two and the appendix. Page eleven shows the first two zero-based parameters explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At positions zero, one, four, and five the signs agree with the initial expansion in Barry’s display.",
+      "clause": "constant-parameters",
+      "conclusion": "Slots zero and five give c, and slots one and four give its additive inverse.",
+      "definitions": "Remainder modulo eight selects slots zero, one, four, and five.",
+      "dependencies": "The branch values use field negation and natural-number remainder.",
+      "hypotheses": "The second parameter is nonzero, so both its signed values are nonzero in the field.",
+      "nonvacuity": "Each of the four positions occurs in every block and fixes an actual Stieltjes parameter.",
+      "quantifiers": "Both constant relations apply to every natural-number block beginning at zero.",
+      "scope_and_credit": "These are the first two relations of Paul Barry’s numbered conjecture on page ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At block zero slot two is negative b divided by c squared. At block one the signs reverse.",
+      "clause": "alternating-parameters",
+      "conclusion": "Slot three is the parity sign times b divided by c squared. Slot two is its additive inverse.",
+      "definitions": "Division by eight selects the block. Slot three takes the alternating value and slot two takes its negative.",
+      "dependencies": "The expression uses field powers and division, and natural-number quotient and remainder.",
+      "hypotheses": "Nonzero c makes its square invertible. Nonzero b makes the quotient nonzero.",
+      "nonvacuity": "The pair assigns nonzero values to both slots in every block.",
+      "quantifiers": "The alternating pair is specified for every natural-number block, and the exponent is the block index.",
+      "scope_and_credit": "This is Barry’s third relation on page ten. The subsequent proposal on page eleven gives zero at position two, in conflict with this relation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At block zero slot six is the negative reciprocal of b and slot seven is the positive reciprocal.",
+      "clause": "paper-folding-parameters",
+      "conclusion": "Slot seven is the folding sign divided by b. Slot six is its additive inverse.",
+      "definitions": "Remainders zero through six have explicit branches. The last case is remainder seven because the modulus is eight.",
+      "dependencies": "The pair uses the arithmetic folding sign and field division by the first parameter.",
+      "hypotheses": "The first parameter is nonzero, so the positive or negative unit sign can be divided by it.",
+      "nonvacuity": "The signed unit divided by a nonzero field element is nonzero even in characteristic two.",
+      "quantifiers": "The folding pair is specified in every natural-number block using the folding bit at the block index.",
+      "scope_and_credit": "This is Barry’s fourth relation on page ten, with the sequence identified on the first line of page eleven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero no parameters are needed. At degree one the first parameter determines the linear coefficient.",
+      "clause": "coefficientwise-identity",
+      "conclusion": "Depth n fixes the coefficient of degree n because changes beyond that depth are divisible by the variable to power n plus one. Equality in every degree gives the asserted series identity.",
+      "definitions": "Each enclosing layer raises the order of a tail difference by at least one. Its denominator is a unit and the tail term contains the variable.",
+      "dependencies": "The comparison uses PowerSeries.coeff and the finite convergent. Inversion of unit denominators preserves the order of their difference.",
+      "hypotheses": "The tails have constant coefficient one. Both nonzero inputs ensure all specified parameters are nonzero.",
+      "nonvacuity": "A unit tail with constant coefficient one has linear coefficient equal to its current parameter. The nonzero parameter and the known factor of the variable allow recovery of the next tail, giving uniqueness.",
+      "quantifiers": "Lean compares every coefficient of natural degree n and uses that degree as the sufficient truncation depth.",
+      "scope_and_credit": "The coefficient identity expresses Barry’s complete four-relation conjecture for all degrees and block positions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "66efc6aaa3ea149d7abb4913f83c56142ba5358830c9ee330c9d766dd96a03f5",
+  "repository": "lean4human/L4H-20261211-225020-ED4F-BarryConjectureEighteenGeneralizedRueppelStieltjesFraction",
+  "reviewer_operation": "site-review-c7Cy0RtbZzl3-xC_c0rxfHMgxJZTTstV1HzdDDc3Fo4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review covers the generalized series, the field interpretation of the two denominators, the Stieltjes nesting, the zero-based regular paper-folding sign, the four stated relations spanning all eight slots, and equality of every coefficient. The four relations on page ten and the identification of the folding sequence on page eleven are the numbered conjecture. The later closed form conflicts at index two. Propositions Nineteen and Twenty address specialized first tails.",
+  "source_digest": "db730d95e5b7c0a3afbfac212906f4a17944a6ff4db0f14bea775208e63e91c7",
+  "target_id": "proposition"
+}

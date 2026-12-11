@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $K$ be a field and let $b,c\\in K$ be nonzero.",
+      "id": "field-and-parameters",
+      "lean_fragment": "∀ (K : Type) [Field K] (b c : K), b ≠ 0 → c ≠ 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In $K[[x]]$, set\n$$\nr_{b,c}(x)=1+cx+b\\sum_{k\\ge 2}x^{2^k-1}.\n$$",
+      "id": "generalized-rueppel-series",
+      "lean_fragment": "let rueppel : PowerSeries K := PowerSeries.mk fun j =>\n        if j = 0 then 1\n        else if j = 1 then c\n        else if ∃ k : ℕ, j = 2 ^ (k + 2) - 1 then b\n        else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P$ be the regular paper-folding sequence (OEIS A014577), indexed from zero. For $n\\ge 0$, $P(n)=1$ if the odd part of $n+1$ is congruent to $1$ modulo $4$, and $P(n)=0$ otherwise.",
+      "id": "paper-folding-sequence",
+      "lean_fragment": "let foldingSign : ℕ → K := fun n =>\n        if ∃ k m : ℕ, n + 1 = 2 ^ k * (4 * m + 1) then 1 else -1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a sequence of parameters indexed from zero, write\n$$\n\\mathcal S(s(0),s(1),\\ldots)\n=\\cfrac{1}{1-\\cfrac{s(0)x}{1-\\cfrac{s(1)x}{1-\\cdots}}}.\n$$\nHere the infinite fraction is the coefficientwise limit of its finite truncations.",
+      "id": "stieltjes-fraction",
+      "lean_fragment": "let convergent : ℕ → PowerSeries K := fun depth =>\n        (List.range depth).foldr\n          (fun j tail => PowerSeries.invOfUnit\n            (1 - PowerSeries.C (parameter j) * PowerSeries.X * tail) 1)\n          1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "s(8n)=s(8n+5)&=c,\\\\\ns(8n+1)=s(8n+4)&=-c,\\\\",
+      "id": "constant-parameters",
+      "lean_fragment": "match j % 8 with\n        | 0 => c\n        | 1 => -c\n        | 2 => -alternating\n        | 3 => alternating\n        | 4 => -c\n        | 5 => c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "s(8n+3)=-s(8n+2)&=(-1)^n\\frac{b}{c^2},",
+      "id": "alternating-parameters",
+      "lean_fragment": "let n := j / 8\n        let alternating := (-1 : K) ^ n * (b / c ^ 2)\n        let folding := foldingSign n / b\n        match j % 8 with\n        | 0 => c\n        | 1 => -c\n        | 2 => -alternating\n        | 3 => alternating",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "s(8n+7)=-s(8n+6)&=\\frac{2P(n)-1}{b}.",
+      "id": "paper-folding-parameters",
+      "lean_fragment": "let folding := foldingSign n / b\n        match j % 8 with\n        | 0 => c\n        | 1 => -c\n        | 2 => -alternating\n        | 3 => alternating\n        | 4 => -c\n        | 5 => c\n        | 6 => -folding\n        | _ => folding",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here the infinite fraction is the coefficientwise limit of its finite truncations. Prove that $r_{b,c}(x)=\\mathcal S(s(0),s(1),\\ldots)$ for the sequence specified, for every $n\\ge 0$, by",
+      "id": "coefficientwise-identity",
+      "lean_fragment": "∀ n : ℕ, PowerSeries.coeff n (convergent n) = PowerSeries.coeff n rueppel",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ab60ab540f8686b5a51a889db8369ded11435045",
+  "reading": {
+    "en": {
+      "contribution": "Four relations specify the entire parameter sequence in blocks of eight. One pair changes sign with the parity of the block, and another pair takes its signs from regular paper folding.",
+      "credit": "Paul Barry posed Conjecture Eighteen in the July 2021 revision of his preprint on generalized Rueppel sequences. He identifies the regular paper folding sequence by its entry in the On-Line Encyclopedia of Integer Sequences.",
+      "motivation": "The ordinary Rueppel series has a Stieltjes fraction with a sign pattern. Barry asks how that pattern changes when the linear coefficient and the common coefficient at later Rueppel positions vary independently.",
+      "statement": "For a sequence of parameters indexed from zero, write\n$$\n\\mathcal S(s(0),s(1),\\ldots)\n=\\cfrac{1}{1-\\cfrac{s(0)x}{1-\\cfrac{s(1)x}{1-\\cdots}}}.\n$$\nHere the infinite fraction is the coefficientwise limit of its finite truncations. Prove that $r_{b,c}(x)=\\mathcal S(s(0),s(1),\\ldots)$ for the sequence specified, for every $n\\ge 0$, by\n$$\n\\begin{aligned}\ns(8n)=s(8n+5)&=c,\\\\\ns(8n+1)=s(8n+4)&=-c,\\\\\ns(8n+3)=-s(8n+2)&=(-1)^n\\frac{b}{c^2},\\\\\ns(8n+7)=-s(8n+6)&=\\frac{2P(n)-1}{b}.\n\\end{aligned}\n$$",
+      "title": "Barry’s Conjecture Eighteen on the Stieltjes Fraction of Generalized Rueppel Series"
+    },
+    "zh": {
+      "contribution": "四组关系以每八项为一组确定全部 Stieltjes 连分数参数。其中一对参数的符号由组号的奇偶性决定，另一对参数的符号来自正规折纸数列。",
+      "credit": "保罗·巴里在二〇二一年七月修订的广义 Rueppel 数列预印本中提出猜想十八，并以整数数列在线百科全书中的条目标识正规折纸数列。",
+      "motivation": "普通 Rueppel 级数的 Stieltjes 连分数具有特定的符号规律。巴里分别改变线性项的系数和后续 Rueppel 位置的公共系数，询问所得参数遵循怎样的规律。",
+      "statement": "对从零开始编号的参数序列，记\n$$\n\\mathcal S(s(0),s(1),\\ldots)\n=\\cfrac{1}{1-\\cfrac{s(0)x}{1-\\cfrac{s(1)x}{1-\\cdots}}}.\n$$\n此无穷连分数取有限截断的逐系数极限。证明由下列公式对每个 $n\\ge 0$ 确定的参数序列满足 $r_{b,c}(x)=\\mathcal S(s(0),s(1),\\ldots)$。\n$$\n\\begin{aligned}\ns(8n)=s(8n+5)&=c,\\\\\ns(8n+1)=s(8n+4)&=-c,\\\\\ns(8n+3)=-s(8n+2)&=(-1)^n\\frac{b}{c^2},\\\\\ns(8n+7)=-s(8n+6)&=\\frac{2P(n)-1}{b}.\n\\end{aligned}\n$$",
+      "title": "巴里关于广义 Rueppel 级数的 Stieltjes 连分数猜想十八"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-225020-ED4F-BarryConjectureEighteenGeneralizedRueppelStieltjesFraction",
+  "review_scope": {
+    "boundary_cases": "The depth zero convergent and the generalized series have constant coefficient one. The first sparse term after the linear term is cubic. The first folding bit is one. In characteristic two the two field signs coincide, and the denominators are still units.",
+    "correspondence": {
+      "conclusion": "The generating series equals the Stieltjes fraction given by the four parameter relations for every block. Lean expresses equality at every coefficient of the stabilized finite convergents.",
+      "correspondence": "Quotient and remainder by eight select the block and position. The alternating and folding signs supply the two opposite pairs. The right fold places parameter zero outermost, and depth equal to the degree suffices for that coefficient.",
+      "definitions": "Section One gives the power-of-two support of the Rueppel series. Section Four varies its linear and later nonzero coefficients. Section Two and the appendix give the Stieltjes nesting convention, and page eleven explicitly starts the parameter indices at zero.",
+      "hypotheses": "Barry writes two symbolic parameters whose reciprocals occur in the display. The target uses field values with both parameters nonzero. Each degree gives a comparison of integral Laurent polynomials in the two parameters. The inclusion into the rational function field and specialization to nonzero field values justify this domain.",
+      "reviewer": "site-review-c7Cy0RtbZzl3-xC_c0rxfHMgxJZTTstV1HzdDDc3Fo4",
+      "scope": "The frozen proposition covers all four relations in the numbered conjecture. The subsequent closed-form conjecture on page eleven has its own display and gives a conflicting value at index two. The Riordan array propositions on pages twelve and thirteen address specialized first tails.",
+      "source_statement": "Paul Barry states the four block formulas in Conjecture Eighteen in Section Four, page ten of arXiv version two. The first line of page eleven specifies the paper-folding sequence."
+    },
+    "dependencies": "The target uses Mathlib formal power series, natural-number arithmetic, and list recursion. The paper identifies the folding sequence as A014577, which Lean specifies by a factorization predicate.",
+    "domains": "The field and both nonzero parameters are universally quantified. Coefficient degrees, parameter positions, block indices, and the factorization witnesses for the odd part are natural numbers. The folding sign is interpreted in the field after evaluating the arithmetic predicate.",
+    "nonvacuity": "Every field admits the choice in which both parameters are one. The rational function field admits the two independent indeterminates. Every prescribed Stieltjes parameter is nonzero, so the series determines the successive parameters uniquely.",
+    "preparer": "site-publication-ab60ab540f8686b5a51a889db8369ded11435045",
+    "reviewer": "site-review-c7Cy0RtbZzl3-xC_c0rxfHMgxJZTTstV1HzdDDc3Fo4",
+    "source_sha256": "db730d95e5b7c0a3afbfac212906f4a17944a6ff4db0f14bea775208e63e91c7",
+    "target_digest": "c87341ec5cb87b093ee2cc15b2fff22002c07ee1f96b5101bd390c1de08b372b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Barry"
+    ],
+    "locator": "Section Four, Conjecture Eighteen, page ten and the first line of page eleven. Section One, page two, defines the Rueppel series. Section Two, page three, defines the Stieltjes fraction notation.",
+    "path": "README.md",
+    "prior_credit": "Paul Barry posed the conjecture in his 2021 preprint and identified the sign sequence in the fourth formula as the regular paper-folding sequence indexed in the On-Line Encyclopedia of Integer Sequences.",
+    "revision": "ab60ab540f8686b5a51a889db8369ded11435045",
+    "sha256": "db730d95e5b7c0a3afbfac212906f4a17944a6ff4db0f14bea775208e63e91c7"
+  },
+  "source_digest": "db730d95e5b7c0a3afbfac212906f4a17944a6ff4db0f14bea775208e63e91c7",
+  "sources": {
+    "README.md": {
+      "sha256": "db730d95e5b7c0a3afbfac212906f4a17944a6ff4db0f14bea775208e63e91c7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (K : Type) [Field K] (b c : K), b ≠ 0 → c ≠ 0 →\n      let rueppel : PowerSeries K := PowerSeries.mk fun j =>\n        if j = 0 then 1\n        else if j = 1 then c\n        else if ∃ k : ℕ, j = 2 ^ (k + 2) - 1 then b\n        else 0\n      let foldingSign : ℕ → K := fun n =>\n        if ∃ k m : ℕ, n + 1 = 2 ^ k * (4 * m + 1) then 1 else -1\n      let parameter : ℕ → K := fun j =>\n        let n := j / 8\n        let alternating := (-1 : K) ^ n * (b / c ^ 2)\n        let folding := foldingSign n / b\n        match j % 8 with\n        | 0 => c\n        | 1 => -c\n        | 2 => -alternating\n        | 3 => alternating\n        | 4 => -c\n        | 5 => c\n        | 6 => -folding\n        | _ => folding\n      let convergent : ℕ → PowerSeries K := fun depth =>\n        (List.range depth).foldr\n          (fun j tail => PowerSeries.invOfUnit\n            (1 - PowerSeries.C (parameter j) * PowerSeries.X * tail) 1)\n          1\n      ∀ n : ℕ, PowerSeries.coeff n (convergent n) = PowerSeries.coeff n rueppel\n",
+    "state": "preparing",
+    "target_digest": "c87341ec5cb87b093ee2cc15b2fff22002c07ee1f96b5101bd390c1de08b372b"
+  },
+  "target_id": "proposition"
+}
