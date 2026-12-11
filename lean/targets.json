@@ -24,6 +24,30 @@
           "value": "这四组公式确定双参数广义 Rueppel 级数的所有 Stieltjes 连分数参数，并指出哪些符号由正规折纸数列给出。"
         }
       },
+      "review": {
+        "boundary_cases": "The depth zero convergent and the generalized series have constant coefficient one. The first sparse term after the linear term is cubic. The first folding bit is one. In characteristic two the two field signs coincide, and the denominators are still units.",
+        "correspondence": {
+          "conclusion": "The generating series equals the Stieltjes fraction given by the four parameter relations for every block. Lean expresses equality at every coefficient of the stabilized finite convergents.",
+          "correspondence": "Quotient and remainder by eight select the block and position. The alternating and folding signs supply the two opposite pairs. The right fold places parameter zero outermost, and depth equal to the degree suffices for that coefficient.",
+          "definitions": "Section One gives the power-of-two support of the Rueppel series. Section Four varies its linear and later nonzero coefficients. Section Two and the appendix give the Stieltjes nesting convention, and page eleven explicitly starts the parameter indices at zero.",
+          "hypotheses": "Barry writes two symbolic parameters whose reciprocals occur in the display. The target uses field values with both parameters nonzero. Each degree gives a comparison of integral Laurent polynomials in the two parameters. The inclusion into the rational function field and specialization to nonzero field values justify this domain.",
+          "reviewer": "site-review-c7Cy0RtbZzl3-xC_c0rxfHMgxJZTTstV1HzdDDc3Fo4",
+          "scope": "The frozen proposition covers all four relations in the numbered conjecture. The subsequent closed-form conjecture on page eleven has its own display and gives a conflicting value at index two. The Riordan array propositions on pages twelve and thirteen address specialized first tails.",
+          "source_statement": "Paul Barry states the four block formulas in Conjecture Eighteen in Section Four, page ten of arXiv version two. The first line of page eleven specifies the paper-folding sequence."
+        },
+        "dependencies": "The target uses Mathlib formal power series, natural-number arithmetic, and list recursion. The paper identifies the folding sequence as A014577, which Lean specifies by a factorization predicate.",
+        "domains": "The field and both nonzero parameters are universally quantified. Coefficient degrees, parameter positions, block indices, and the factorization witnesses for the odd part are natural numbers. The folding sign is interpreted in the field after evaluating the arithmetic predicate.",
+        "evidence": {
+          "audit_sha256": "898c662c027d771e2c60603d745b0b069cbbefd05cc8ad247fa0e8daeb8f6b9f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "66efc6aaa3ea149d7abb4913f83c56142ba5358830c9ee330c9d766dd96a03f5"
+        },
+        "nonvacuity": "Every field admits the choice in which both parameters are one. The rational function field admits the two independent indeterminates. Every prescribed Stieltjes parameter is nonzero, so the series determines the successive parameters uniquely.",
+        "preparer": "site-publication-ab60ab540f8686b5a51a889db8369ded11435045",
+        "reviewer": "site-review-c7Cy0RtbZzl3-xC_c0rxfHMgxJZTTstV1HzdDDc3Fo4",
+        "source_sha256": "db730d95e5b7c0a3afbfac212906f4a17944a6ff4db0f14bea775208e63e91c7",
+        "target_digest": "c87341ec5cb87b093ee2cc15b2fff22002c07ee1f96b5101bd390c1de08b372b"
+      },
       "source": {
         "authors": [
           "Paul Barry"
@@ -34,7 +58,7 @@
         "revision": "ab60ab540f8686b5a51a889db8369ded11435045",
         "sha256": "db730d95e5b7c0a3afbfac212906f4a17944a6ff4db0f14bea775208e63e91c7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c87341ec5cb87b093ee2cc15b2fff22002c07ee1f96b5101bd390c1de08b372b"
     }
   }
