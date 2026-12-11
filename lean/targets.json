@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-225020-ED4F-BarryConjectureEighteenGeneralizedRueppelStieltjesFraction",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a sequence of parameters indexed from zero, write\n$$\n\\mathcal S(s(0),s(1),\\ldots)\n=\\cfrac{1}{1-\\cfrac{s(0)x}{1-\\cfrac{s(1)x}{1-\\cdots}}}.\n$$\nHere the infinite fraction is the coefficientwise limit of its finite truncations. Prove that $r_{b,c}(x)=\\mathcal S(s(0),s(1),\\ldots)$ for the sequence specified, for every $n\\ge 0$, by\n$$\n\\begin{aligned}\ns(8n)=s(8n+5)&=c,\\\\\ns(8n+1)=s(8n+4)&=-c,\\\\\ns(8n+3)=-s(8n+2)&=(-1)^n\\frac{b}{c^2},\\\\\ns(8n+7)=-s(8n+6)&=\\frac{2P(n)-1}{b}.\n\\end{aligned}\n$$",
+          "title": "Barry’s Conjecture Eighteen on the Stieltjes Fraction of Generalized Rueppel Series",
+          "value": "The four formulas identify every Stieltjes parameter of the two-parameter generalized Rueppel series and specify which signs follow the regular paper-folding sequence."
+        },
+        "zh": {
+          "statement": "对从零开始编号的参数序列，记\n$$\n\\mathcal S(s(0),s(1),\\ldots)\n=\\cfrac{1}{1-\\cfrac{s(0)x}{1-\\cfrac{s(1)x}{1-\\cdots}}}.\n$$\n此无穷连分数取有限截断的逐系数极限。证明由下列公式对每个 $n\\ge 0$ 确定的参数序列满足 $r_{b,c}(x)=\\mathcal S(s(0),s(1),\\ldots)$。\n$$\n\\begin{aligned}\ns(8n)=s(8n+5)&=c,\\\\\ns(8n+1)=s(8n+4)&=-c,\\\\\ns(8n+3)=-s(8n+2)&=(-1)^n\\frac{b}{c^2},\\\\\ns(8n+7)=-s(8n+6)&=\\frac{2P(n)-1}{b}.\n\\end{aligned}\n$$",
+          "title": "巴里关于广义 Rueppel 级数的 Stieltjes 连分数猜想十八",
+          "value": "这四组公式确定双参数广义 Rueppel 级数的所有 Stieltjes 连分数参数，并指出哪些符号由正规折纸数列给出。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Barry"
+        ],
+        "locator": "Section Four, Conjecture Eighteen, page ten and the first line of page eleven. Section One, page two, defines the Rueppel series. Section Two, page three, defines the Stieltjes fraction notation.",
+        "path": "README.md",
+        "prior_credit": "Paul Barry posed the conjecture in his 2021 preprint and identified the sign sequence in the fourth formula as the regular paper-folding sequence indexed in the On-Line Encyclopedia of Integer Sequences.",
+        "revision": "ab60ab540f8686b5a51a889db8369ded11435045",
+        "sha256": "db730d95e5b7c0a3afbfac212906f4a17944a6ff4db0f14bea775208e63e91c7"
+      },
+      "state": "preparing",
+      "target_digest": "c87341ec5cb87b093ee2cc15b2fff22002c07ee1f96b5101bd390c1de08b372b"
+    }
+  }
 }
